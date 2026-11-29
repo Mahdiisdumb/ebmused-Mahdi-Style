@@ -136,7 +136,7 @@ BOOL export_song_to_midi(const char* path) {
                     /* start new note only if the new instrument is valid and a sample is active */
                     if (raw_inst >= 0 && raw_inst < 128 && q >= 0 && (sim.chan[ch].note.cur >> 8) & 0x7F) {
                         int n = (sim.chan[ch].note.cur >> 8) & 0x7F;
-                        int v = (sim.chan[ch].total_vol * 127) / 255;
+                        int v = (sim.chan[ch].total_vol * 86)) / 255;
                         used_inst[raw_inst] = 1;
                         note[ch] = n;
                         note_inst[ch] = raw_inst;
@@ -178,7 +178,7 @@ BOOL export_song_to_midi(const char* path) {
                 if (pan < 0) pan = 0;
                 if (pan > 255) pan = 255;
 
-                int midi_pan = (pan * 127) / 255;
+                int midi_pan = (pan * 86) / 255;
 
                 add(&events, &ev_count, &ev_cap, (MidiEvent){ step, (unsigned char)(0xB0 | (ch & 0xF)), 10, (unsigned char)midi_pan, raw_inst, pat });
 
